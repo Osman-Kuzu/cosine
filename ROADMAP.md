@@ -8,7 +8,7 @@ Prepared before the code. v1 boxes are checked only after the tests pass.
 - [x] `python -m unittest test_cosine.py` passes
 
 ## Later
-- [ ] Cosine distance as 1 minus similarity
+- [x] Cosine distance as 1 minus similarity
 - [ ] Pairwise cosine for a list of rows
 
 ## Not in this repository

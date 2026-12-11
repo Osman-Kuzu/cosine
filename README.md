@@ -35,3 +35,16 @@ python -m unittest test_cosine.py
 One pair of vectors. No cosine distance (`1 - similarity`) and no pairwise scores for a list of rows. Both are unchecked in `ROADMAP.md`. Standard library only.
 
 MIT.
+## Arguments
+
+```
+python cosine.py 1,0 0,1
+```
+
+```
+0.0
+```
+
+Each argument is one vector. No arguments still prints both examples above.
+
+`cosine_distance` is `1 - cosine`. Orthogonal vectors score `1.0`.
