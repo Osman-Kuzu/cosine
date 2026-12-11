@@ -1,33 +1,37 @@
 # cosine
 
-Two vectors can point the same way and still have different lengths. cosine ignores length.
+Cosine similarity. Length cancels, so `[1, 0]` and `[2, 0]` score `1.0`.
 
-Field: Mathematics.
+```python
+import cosine
 
-## Run
-
+cosine.cosine([1.0, 0.0], [2.0, 0.0])  # 1.0
+cosine.cosine([1.0, 0.0], [0.0, 1.0])  # 0.0
 ```
-python cosine.py
-```
 
-## Output from this machine
+`python cosine.py` prints:
 
 ```
 1.0
 0.0
 ```
 
-## Test
+The demo uses identical vectors for the first line. The test uses `[1, 0]` against `[2, 0]`, which is the case that shows length does not matter.
+
+## What it does
+
+`dot(a, b) / (|a| * |b|)`. The result is in `[-1, 1]`.
+
+Different lengths, an empty pair, or a zero vector raise `ValueError`. A zero vector has no direction, so the function refuses it instead of returning `0`.
+
+## Run the tests
 
 ```
 python -m unittest test_cosine.py
 ```
 
-Those tests passed before this commit.
-
 ## Limits
 
-- Standard library only.
-- No model weights and no network calls.
-- Later items in ROADMAP.md are not implemented.
+One pair of vectors. No cosine distance (`1 - similarity`) and no pairwise scores for a list of rows. Both are unchecked in `ROADMAP.md`. Standard library only.
 
+MIT.
